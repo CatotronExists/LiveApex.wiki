@@ -23,8 +23,11 @@ player is a dict that contains alot of data on a specific player
 |_ `y` _(float)_: player y angle\
 |_ `z` _(float)_: player z angle\
 `nucleusHash` _(str)_: The hash of the player. _Hash will always be the same for a particular player (Changing username will not change the hash)_\
-`hardwareName` _(str)_: The hardware name of the player\
-`teamName`
+`hardwareName` _(str)_: The platform/hardware of the player\
+`teamName` _(str)_: The teamname of the player\
+`squadIndex` _(int)_: The position of the player within the team\
+`character` _(str)_: The character/legend the player is\
+`skin` _(str)_: The name of the currently equipped legend skin
 
 ### Example
  
@@ -51,9 +54,6 @@ player is a dict that contains alot of data on a specific player
 }
   ```
 > [!NOTE]
-> For teamID, **0** is world, **1** is observer, **2** is for team 1, **3** is for team 2 and so on
-
-> [!NOTE]
 > hardwareName can be one of the following
 
 | Raw | Common
@@ -62,4 +62,36 @@ player is a dict that contains alot of data on a specific player
 | PC_STEAM | PC (Steam)
 | PS4 | PlayStation 4
 | PS5 | PlayStation 5
-| MORE | MORE
+| !!!MORE | !!!MORE
+
+## init
+Fires upon a connection between websocket and game client !!!and or when a game begins
+
+### Example
+```json
+"timestamp": "1735689600",
+"category": "init",
+"gameVersion": "Build ID: R5pc_r5-201_J39_CL6494962_EX6496286_2024_04_05_17_54",
+"platform": "",
+"name": ""
+```
+> [!NOTE]
+> Both "platform" and "name" are both completely unused
+
+> [!TIP]
+> The "init" LiveAPIEvent can be used to check if the websocket and game client have successfully connected
+
+## gameStateChanged
+Fires whenever the game state changes
+
+### Example
+```json
+"timestamp": "1735689600"
+"category": "gameStateChanged"
+```
+
+### Example
+```json
+"timestamp": "1735689600"
+"category": ""
+```
