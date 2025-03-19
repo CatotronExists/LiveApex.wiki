@@ -32,6 +32,7 @@ player is a dict that contains alot of data on a specific player
 ### Example
  
 ```json
+{
 "player": {
   "name": "CatotronExists",
   "teamId": 2,
@@ -51,6 +52,7 @@ player is a dict that contains alot of data on a specific player
   "squadIndex": 1,
   "character": "Pathfinder",
   "skin": "Orginal"
+  }
 }
   ```
 > [!NOTE]
@@ -69,11 +71,13 @@ Fires upon a connection between websocket and game client !!!and or when a game 
 
 ### Example
 ```json
+{
 "timestamp": "1735689600",
 "category": "init",
 "gameVersion": "Build ID: R5pc_r5-201_J39_CL6494962_EX6496286_2024_04_05_17_54",
 "platform": "",
 "name": ""
+}
 ```
 > [!NOTE]
 > Both "platform" and "name" are both completely unused
@@ -86,12 +90,16 @@ Fires whenever the game state changes
 
 ### Example
 ```json
+{
 "timestamp": "1735689600"
 "category": "gameStateChanged"
+}
 ```
 
 ### Example
 ```json
+{
 "timestamp": "1735689600"
 "category": ""
+}
 ```
