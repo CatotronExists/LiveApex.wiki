@@ -1,33 +1,13 @@
 # LiveAPIEvents
 
-Everything that occurs ingame is broadcasted to the websocket, this page shows what each event contains and some helpful notes
+Everything that occurs ingame is broadcasted to the websocket, this page shows what each event contains and some helpful notes.
 
 ***
 ## player Data
 
-All player data follows the same structure (as shown below) these docs often refer to 'player'.
+All player data follows the same structure (as shown below) these docs often refer to 'player'. Most events include player, though sometimes it is named differently
 
-Most events include player, though sometimes it is named differently
-
-### Rundown
 player is a dict that contains alot of data on a specific player
-
-`name` _(str)_: The username of the player\
-`teamID` _(int)_: The teamID of the player. _**0** is world, **1** is observer, **2** is for team 1, **3** is for team 2 and so on_\
-`pos` _(dict)_: Dict contains the x, y & z coordinates of the player\
-|_ `x` _(float)_: player x coordinate\
-|_ `y` _(float)_: player y coordinate\
-|_ `z` _(float)_: player z coordinate\
-`angles` _(dict)_: Dict contains the x, y & z camera angle of the player\
-|_ `x` _(float)_: player x angle\
-|_ `y` _(float)_: player y angle\
-|_ `z` _(float)_: player z angle\
-`nucleusHash` _(str)_: The hash of the player. _Hash will always be the same for a particular player (Changing username will not change the hash)_\
-`hardwareName` _(str)_: The platform/hardware of the player\
-`teamName` _(str)_: The teamname of the player\
-`squadIndex` _(int)_: The position of the player within the team\
-`character` _(str)_: The character/legend the player is\
-`skin` _(str)_: The name of the currently equipped legend skin
 
 ### Example
  
@@ -46,8 +26,12 @@ player is a dict that contains alot of data on a specific player
     "y": -16.3037109375,
     "z": 1.23046875
   },
+  "currentHealth": 100,
+  "maxHealth": 100,
+  "shieldHealth": 50,
+  "shieldMaxHealth": 50,
   "nucleusHash": "ad431d95fd8cdaf5e56f2b661cada2fb",
-  "hardwareName": "PC_STEAM",
+  "hardwareName": "VIEW LIST",
   "teamName": "Team 1",
   "squadIndex": 1,
   "character": "Pathfinder",
@@ -55,8 +39,12 @@ player is a dict that contains alot of data on a specific player
   }
 }
   ```
+
 > [!NOTE]
-> hardwareName can be one of the following
+> **teamId** 0 is world, **teamId** 1 is observer, **teamId** 2 is team 1 and so on.
+
+> [!NOTE]
+> **hardwareName** can be one of the following
 
 | Raw | Common
 |---|---|
@@ -72,18 +60,23 @@ Fires upon a connection between websocket and game client !!!and or when a game 
 ### Example
 ```json
 {
-"timestamp": "1735689600",
+"timestamp": "1742957000",
 "category": "init",
-"gameVersion": "Build ID: R5pc_r5-201_J39_CL6494962_EX6496286_2024_04_05_17_54",
-"platform": "",
-"name": ""
+"gameVersion": "Build ID: R5pc_r5-241_J17_CL8728955_2025_03_14_15_16",
+"apiVersion": {
+ "majorNum": 2,
+ "minorNum": 3,
+ "buildstamp": 962415,
+ },
+"platform": "PC_STEAM"
 }
 ```
-> [!NOTE]
-> Both "platform" and "name" are both completely unused
 
 > [!TIP]
-> The "init" LiveAPIEvent can be used to check if the websocket and game client have successfully connected
+> The **"init"** LiveAPIEvent can be used to check if the websocket and game client have successfully connected
+
+> [!WARNING]
+> If the game client is ever 'kicked for inactivity' init will no longer fire and a client restart is required
 
 ## gameStateChanged
 Fires whenever the game state changes
@@ -91,15 +84,498 @@ Fires whenever the game state changes
 ### Example
 ```json
 {
-"timestamp": "1735689600"
-"category": "gameStateChanged"
+"timestamp": "1742957000",
+"category": "gameStateChanged",
+"state": "VIEW LIST"
 }
 ```
+
+| Name | Description
+|---|---|
+| WaitingForPlayers | Waiting for players to connect
+| PickLoadout | Players are selecting legends
+| Prematch | Legends have been picked and the game is waiting to start
+| Playing | Game is in progress
+| Resolution | Match complete
+| Postmatch | Players are returning to lobby
+
+> [!IMPORTANT]
+> **Playing** state may fire immediately after **Prematch**
+
+
+## matchSetup
+Fired sometime between WaitingForPlayers - Prematch game states
 
 ### Example
 ```json
 {
-"timestamp": "1735689600"
-"category": ""
+"timestamp": "1742957000",
+"category": "matchSetup",
+"map": "!!SEE MAP LIST",
+"playlistName": "!!SEE PLAYLIST NAME LIST",
+"playlistDesc": "!!SEE PLAYLIST DESC LIST",
+"datacenter": {
+ "name": "!!SEE DATACENTER LIST"
+ },
+"aimAssistOn": true,
+"serverID": "1:123456:12345:12345678",
+"startingLoadout": {"!!SEE CURRENT STARTING LOADOUT"}
+}
+```
+
+## playerConnected
+Fires whenever a player connects to the game, LiveAPI is spammed with these events at the start of a game
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerConnected",
+"player": {"SEE PLAYER"}
+}
+```
+
+> [!NOTE]
+> At the start of a game all **angles** and **positions** will be identical for players, observers may have differing angles due to their camera not being locked
+
+> [!NOTE] 
+> **character** is set to a random legend and **skin** is set to Orginal
+
+> [!WARNING]
+> At the start of a game **currentHealth**, **maxHealth**, **shieldHealth**, **shieldMaxHealth** can be set to 0
+
+## characterSelected
+Fires when a player selects a legend
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "characterSelected",
+"player": {"SEE PLAYER"}
+}
+```
+
+> [!NOTE]
+> At the start of a game all **angles** and **positions** will be identical for players, observers may have differing angles due to their camera not being locked
+
+> [!WARNING]
+> At the start of a game **currentHealth**, **maxHealth**, **shieldHealth**, **shieldMaxHealth** can be set to 0
+
+## observerSwitched
+Fires whenever an observer changes who they are watching
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "observerSwitched",
+"observer": {"SEE PLAYER (DATA ON OBSERVER)"},
+"target": {"SEE PLAYER (NEWLY OBSERVED PLAYER)"},
+"targetTeam": [{"LIST OF PLAYER DICTS, ONE FOR EACH PLAYER IN THAT TEAM"}]
+}
+```
+
+> [!NOTE]
+> A list entry in **targetTeam** will match the player in **target**
+
+## weaponSwitched
+Fires when a player changes weapon, switching weapons on the floor or in inventory.
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "weaponSwitched",
+"player": {"SEE PLAYER"},
+"oldWeapon": "!!SEE WEAPON LIST",
+"newWeapon": "!!SEE WEAPON LIST"
+}
+```
+
+> [!NOTE]
+> Some legend abilities may show up as 'weapons'
+
+## inventoryUse
+Fires when an item is used from a player's inventory
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "inventoryUse",
+"player": {"SEE PLAYER"},
+"item": "!!SEE ITEM LIST",
+"quantity": 1
+}
+```
+
+## playerStatChanged
+Fires when a player's stats change
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerStatChanged",
+"player": {"SEE PLAYER"},
+"statName": "VIEW LIST",
+"newValue": 1
+}
+```
+
+| Stats | 
+|---|
+| knockdowns |
+| kills |
+| assists |
+| revivesGiven |
+| knockdownAssists |
+| respawnsGiven |
+
+
+## ammoUsed
+Fires after a player stops using ammo
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "ammoUsed",
+"player": {"SEE PLAYER"},
+"ammoType": "!!SEE AMMO LIST",
+"ammoUsed": 1,
+"oldAmmoCount": 200,
+"newAmmoCount": 199
+}
+```
+
+## revenantForgedShadowDamaged
+Fires when Revenant's loses ult health
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "revenantForgedShadowDamaged",
+"attacker": {"SEE PLAYER (PLAYER DAMAGING REVENANT"},
+"victim": {"SEE PLAYER (THE REVENANT"},
+"damageInflicted": 10
+}
+```
+
+## wraithPortal
+Fires when a player has used a Wraith Portal
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "wraithPortal",
+"player": {"SEE PLAYER"}
+}
+```
+
+## grenadeThrown
+Fires when a grenade is thrown by a player
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "grenadeThrown",
+"player": {"SEE PLAYER"},
+"linkedEntity": "!!SEE LIST"
+}
+```
+
+> [!NOTE]
+> linkedEntity can include some tacticals and ultimate abilities
+
+## playerDisconnected
+Fires when a player is disconnected from the server
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerDisconnected",
+"player": {"SEE PLAYER"},
+"canReconnect": true,
+"isAlive": true
+}
+```
+
+## playerRevive
+Fires when a player is revived
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerRevive",
+"player": {"SEE PLAYER"},
+"revived": {"SEE PLAYER (RECENTLY REVIVED PLAYER"}
+}
+```
+
+## playerAbilityUsed
+Fires when a player uses an ability
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerAbilityUsed",
+"player": {"SEE PLAYER"},
+"linkedEntity": "!!SEE LIST"
+}
+```
+
+## inventoryDrop
+Fires when a player drops an item
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "inventoryDrop",
+"player": {"SEE PLAYER"},
+"item": "!!SEE ITEM LIST",
+"quantity": 1,
+"extraData": ["ANY EXTRA DATA, RARE FOR ANY DATA TO SHOW HERE"]
+}
+```
+
+## playerUpgradeTierChanged
+Fires when a player levels up their evo shield
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerUpgradeTierChanged",
+"player": {"SEE PLAYER"},
+"level": 2
+}
+```
+
+## playerDowned
+Fires when a player is downed
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerDowned",
+"player": {"SEE PLAYER (THE KILLER)"},
+"victim": {"SEE PLAYER (THE VICTIM)"}
+}
+```
+
+## playerKilled
+Fires when a player is killed
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerKilled",
+"player": {"SEE PLAYER (THE KILLER)"},
+"victim": {"SEE PLAYER (THE VICTIM)"}
+}
+```
+
+## matchStateEnd
+Fires when a match ends
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "matchStateEnd",
+"state": "!!SEE STATE LIST",
+"winner": [{"LIST OF PLAYER DICTS, ONE FOR EACH PLAYER IN THAT TEAM"}]
+}
+```
+
+## playerRespawnTeam
+Fires when a player respawns a team member(s)
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerRespawnTeam",
+"player": {"SEE PLAYER (PLAYER WHO RESPAWNED TEAMMATE(S))"},
+"respawned": "NAME(S) OF PLAYER(S) RESPAWNED SEPERATED BY ',' (E.G. 'Player1,Player2')"
+}
+```
+
+## ringFinishedClosing
+Fires when the ring has finished closing
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "ringFinishedClosing",
+"stage": "!!",
+"center": {
+ "x": 0.0,
+ "y": 0.0,
+ "z": 0.0
+ },
+"currentRadius": 0.0,
+"shrinkDuration": 0.0
+}
+```
+
+## blackMarketAction
+Fires when a player loots from a black market
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "blackMarketAction",
+"player": {"SEE PLAYER"},
+"item": "!!SEE ITEM LIST"
+}
+```
+
+> [!NOTE]
+> This event doesnt say how many of each item is taken, **inventoryPickUp** will fire at the same time with the item and quantity.
+
+## gibraltarShieldAbsorbed
+Fires when a Gibraltar's arm shield absorbs damage
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "gibraltarShieldAbsorbed",
+"attacker": {"SEE PLAYER (ATTACKER)"},
+"victim": {"SEE PLAYER (GIBRALTAR)"},
+"damageInflicted": 10
+}
+```
+
+## legendUpgradeSelected
+Fires when a player selects a legend upgrade
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "legendUpgradeSelected",
+"player": {"SEE PLAYER"},
+"upgradeName": "!!SEE UPGRADE LIST",
+"upgradeDesc": "DESC.",
+"level": 2
+}
+```
+
+## bannerCollected
+Fires when a player collects a banner
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "bannerCollected",
+"player": {"SEE PLAYER"},
+"collected": {"SEE PLAYER (PLAYER WHOSE BANNER WAS COLLECTED)"}
+}
+```
+
+## playerAssist
+Fires when a player assists in a kill
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerAssist",
+"assistant": {"SEE PLAYER (ASSISTANT)"},
+"victim": {"SEE PLAYER (VICTIM)"},
+"weapon": "!!SEE WEAPON LIST"
+}
+```
+
+## playerDamaged
+Fires when a player is damaged
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "playerDamaged",
+"attacker": {"SEE PLAYER (ATTACKER)"},
+"victim": {"SEE PLAYER (VICTIM)"},
+"weapon": "!!SEE WEAPON LIST",
+"damageInflicted": 10
+}
+```
+
+## squadEliminated
+Fires when a squad is eliminated
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "squadEliminated",
+"sqaud": [{"LIST OF PLAYER DICTS, ONE FOR EACH PLAYER IN THAT TEAM"}]
+}
+```
+
+## ringStartClosing
+Fires when the ring starts closing
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "ringStartClosing",
+"stage": "!!",
+"center": {
+ "x": 0.0,
+ "y": 0.0,
+ "z": 0.0
+ },
+"currentRadius": 0.0,
+"endRadius": 0.0,
+"shrinkDuration": 0.0
+}
+```
+
+## ziplineUsed
+Fires when a player uses a zipline
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "ziplineUsed",
+"player": {"SEE PLAYER"},
+"linkedEntity": "zipline"
+}
+```
+
+> [!NOTE]
+> **linkedEntity** is always 'zipline'
+
+## inventoryPickUp
+Fires when a player picks up an item
+
+### Example
+```json
+{
+"timestamp": "1742957000",
+"category": "inventoryPickUp",
+"player": {"SEE PLAYER"},
+"item": "!!SEE ITEM LIST",
+"quantity": 1
 }
 ```
