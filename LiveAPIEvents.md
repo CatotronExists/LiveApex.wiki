@@ -9,7 +9,7 @@ All player data follows the same structure (as shown below) these docs often ref
 
 player is a dict that contains alot of data on a specific player
 
-### Example
+**Example**
  
 ```json
 {
@@ -57,7 +57,7 @@ player is a dict that contains alot of data on a specific player
 ## init
 Fires upon a connection between websocket and game client !!!and or when a game begins
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -81,7 +81,7 @@ Fires upon a connection between websocket and game client !!!and or when a game 
 ## gameStateChanged
 Fires whenever the game state changes
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -106,7 +106,7 @@ Fires whenever the game state changes
 ## matchSetup
 Fired sometime between WaitingForPlayers - Prematch game states
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -126,7 +126,7 @@ Fired sometime between WaitingForPlayers - Prematch game states
 ## playerConnected
 Fires whenever a player connects to the game, LiveAPI is spammed with these events at the start of a game
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -147,7 +147,7 @@ Fires whenever a player connects to the game, LiveAPI is spammed with these even
 ## characterSelected
 Fires when a player selects a legend
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -165,7 +165,7 @@ Fires when a player selects a legend
 ## observerSwitched
 Fires whenever an observer changes who they are watching
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -182,7 +182,7 @@ Fires whenever an observer changes who they are watching
 ## weaponSwitched
 Fires when a player changes weapon, switching weapons on the floor or in inventory.
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -199,7 +199,7 @@ Fires when a player changes weapon, switching weapons on the floor or in invento
 ## inventoryUse
 Fires when an item is used from a player's inventory
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -213,7 +213,7 @@ Fires when an item is used from a player's inventory
 ## playerStatChanged
 Fires when a player's stats change
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -237,7 +237,7 @@ Fires when a player's stats change
 ## ammoUsed
 Fires after a player stops using ammo
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -253,7 +253,7 @@ Fires after a player stops using ammo
 ## revenantForgedShadowDamaged
 Fires when Revenant's loses ult health
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -267,7 +267,7 @@ Fires when Revenant's loses ult health
 ## wraithPortal
 Fires when a player has used a Wraith Portal
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -279,7 +279,7 @@ Fires when a player has used a Wraith Portal
 ## grenadeThrown
 Fires when a grenade is thrown by a player
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -295,7 +295,7 @@ Fires when a grenade is thrown by a player
 ## playerDisconnected
 Fires when a player is disconnected from the server
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -309,7 +309,7 @@ Fires when a player is disconnected from the server
 ## playerRevive
 Fires when a player is revived
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -322,7 +322,7 @@ Fires when a player is revived
 ## playerAbilityUsed
 Fires when a player uses an ability
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -335,7 +335,7 @@ Fires when a player uses an ability
 ## inventoryDrop
 Fires when a player drops an item
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -350,7 +350,7 @@ Fires when a player drops an item
 ## playerUpgradeTierChanged
 Fires when a player levels up their evo shield
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -363,7 +363,7 @@ Fires when a player levels up their evo shield
 ## playerDowned
 Fires when a player is downed
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -376,7 +376,7 @@ Fires when a player is downed
 ## playerKilled
 Fires when a player is killed
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -389,7 +389,7 @@ Fires when a player is killed
 ## matchStateEnd
 Fires when a match ends
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -402,7 +402,7 @@ Fires when a match ends
 ## playerRespawnTeam
 Fires when a player respawns a team member(s)
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -415,7 +415,7 @@ Fires when a player respawns a team member(s)
 ## ringFinishedClosing
 Fires when the ring has finished closing
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -434,7 +434,7 @@ Fires when the ring has finished closing
 ## blackMarketAction
 Fires when a player loots from a black market
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -450,7 +450,7 @@ Fires when a player loots from a black market
 ## gibraltarShieldAbsorbed
 Fires when a Gibraltar's arm shield absorbs damage
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -464,7 +464,7 @@ Fires when a Gibraltar's arm shield absorbs damage
 ## legendUpgradeSelected
 Fires when a player selects a legend upgrade
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -479,7 +479,7 @@ Fires when a player selects a legend upgrade
 ## bannerCollected
 Fires when a player collects a banner
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -492,7 +492,7 @@ Fires when a player collects a banner
 ## playerAssist
 Fires when a player assists in a kill
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -506,7 +506,7 @@ Fires when a player assists in a kill
 ## playerDamaged
 Fires when a player is damaged
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -521,7 +521,7 @@ Fires when a player is damaged
 ## squadEliminated
 Fires when a squad is eliminated
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -533,7 +533,7 @@ Fires when a squad is eliminated
 ## ringStartClosing
 Fires when the ring starts closing
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -553,7 +553,7 @@ Fires when the ring starts closing
 ## ziplineUsed
 Fires when a player uses a zipline
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
@@ -569,7 +569,7 @@ Fires when a player uses a zipline
 ## inventoryPickUp
 Fires when a player picks up an item
 
-### Example
+**Example**
 ```json
 {
 "timestamp": "1742957000",
