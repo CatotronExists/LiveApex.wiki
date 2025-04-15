@@ -152,6 +152,20 @@ For `player`
 </details>
 
 ## Game States
+For `gameStateChanged`
+
+<details>
+  <summary>List</summary>
+
+| Name | Description
+|---|---|
+| WaitingForPlayers | Waiting for players to connect
+| PickLoadout | Players are selecting legends
+| Prematch | Legends have been picked and the game is waiting to start
+| Playing | Game is in progress
+| Resolution | Match complete
+| Postmatch | Players are returning to lobby
+</details>
 
 ## Playlist Names
 
@@ -180,10 +194,27 @@ For `playerStatChanged`
 </details>
 
 ## Grenade Types
-For `
+For `grenadeThrown`
+
 <details>
-  <summary>List</summary>
+  <summary>Grenade List</summary>
 
+| Name |
+|--------------|
+| Arc Star |
+| Thermite Grenade |
+| Frag Grenade |
+</details>
 
+<details>
+  <summary>'Grenade' Abilities</summary>
+
+| Name | Legend |
+|--------------|-------------|
+| Tactical (Knuckle Cluster) | Fuse |
+| Ultimate (Defensive Bombardment | Gibraltar |
+| Ultimate (Nox Grenade) | Caustic |
+| Ultimate (Rolling Thunder) | Bangalore |
+</details>
 
 ## Upgrade List
