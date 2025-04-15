@@ -7,6 +7,9 @@ Lists that can use translator functions will be marked with `Translatable`
 ## Weapons
 `Translatable`
 
+>[!Note]
+>Heirloom weapon variants are currently missing
+
 <details>
   <summary>Grenade List</summary>
 
@@ -132,6 +135,21 @@ Lists that can use translator functions will be marked with `Translatable`
 ## All Items
 
 ## Platforms
+For `player`
+
+>[!NOTE]
+> I suspect there are a few missing platforms, (PC (Epic Games)), Xbox(s), Switch... etc
+
+<details>
+  <summary>List</summary>
+
+| Raw | Common
+|---|---|
+| PC | PC (EA App)
+| PC_STEAM | PC (Steam)
+| PS4 | PlayStation 4
+| PS5 | PlayStation 5
+</details>
 
 ## Game States
 
@@ -162,5 +180,10 @@ For `playerStatChanged`
 </details>
 
 ## Grenade Types
+For `
+<details>
+  <summary>List</summary>
+
+
 
 ## Upgrade List
