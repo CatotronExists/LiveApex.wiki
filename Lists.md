@@ -144,6 +144,22 @@ Lists that can use translator functions will be marked with `Translatable`
 ## Current Starting Loadout
 
 ## Stats
+For `playerStatChanged`
+
+</details>
+
+<details>
+  <summary>List</summary>
+
+| Stat |
+|---|
+| knockdowns |
+| kills |
+| assists |
+| revivesGiven |
+| knockdownAssists |
+| respawnsGiven |
+</details>
 
 ## Grenade Types
 
