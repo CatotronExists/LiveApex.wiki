@@ -55,7 +55,7 @@ player is a dict that contains alot of data on a specific player
 | !!!MORE | !!!MORE
 
 ## init
-Fires upon a connection between websocket and game client !!!and or when a game begins
+Fires upon a connection between websocket and game client !!and or when a game begins
 
 **Example**
 ```json
@@ -188,10 +188,12 @@ Fires when a player changes weapon, switching weapons on the floor or in invento
 "timestamp": "1742957000",
 "category": "weaponSwitched",
 "player": {"SEE PLAYER"},
-"oldWeapon": "!!SEE WEAPON LIST",
-"newWeapon": "!!SEE WEAPON LIST"
+"oldWeapon": "SEE WEAPON LIST",
+"newWeapon": "SEE WEAPON LIST"
 }
 ```
+
+[Weapon List](https://github.com/CatotronExists/LiveApex/wiki/Lists#weapons)
 
 > [!NOTE]
 > Some legend abilities may show up as 'weapons'
@@ -233,7 +235,6 @@ Fires when a player's stats change
 | knockdownAssists |
 | respawnsGiven |
 
-
 ## ammoUsed
 Fires after a player stops using ammo
 
@@ -243,15 +244,17 @@ Fires after a player stops using ammo
 "timestamp": "1742957000",
 "category": "ammoUsed",
 "player": {"SEE PLAYER"},
-"ammoType": "!!SEE AMMO LIST",
+"ammoType": "SEE AMMO LIST",
 "ammoUsed": 1,
 "oldAmmoCount": 200,
 "newAmmoCount": 199
 }
 ```
 
+[Ammo List](https://github.com/CatotronExists/LiveApex/wiki/Lists#ammo-types)
+
 ## revenantForgedShadowDamaged
-Fires when Revenant's loses ult health
+Fires when Revenant's ult takes damage
 
 **Example**
 ```json
@@ -315,7 +318,7 @@ Fires when a player is revived
 "timestamp": "1742957000",
 "category": "playerRevive",
 "player": {"SEE PLAYER"},
-"revived": {"SEE PLAYER (RECENTLY REVIVED PLAYER"}
+"revived": {"SEE PLAYER (RECENTLY REVIVED PLAYER)"}
 }
 ```
 
@@ -331,6 +334,8 @@ Fires when a player uses an ability
 "linkedEntity": "!!SEE LIST"
 }
 ```
+
+!![linkedEntity (Ability) List]()
 
 ## inventoryDrop
 Fires when a player drops an item
@@ -408,7 +413,7 @@ Fires when a player respawns a team member(s)
 "timestamp": "1742957000",
 "category": "playerRespawnTeam",
 "player": {"SEE PLAYER (PLAYER WHO RESPAWNED TEAMMATE(S))"},
-"respawned": "NAME(S) OF PLAYER(S) RESPAWNED SEPERATED BY ',' (E.G. 'Player1,Player2')"
+"respawned": "NAME(S) OF PLAYER(S) RESPAWNED SEPERATED BY ',' (E.G. 'Player1, Player2')"
 }
 ```
 
@@ -499,9 +504,11 @@ Fires when a player assists in a kill
 "category": "playerAssist",
 "assistant": {"SEE PLAYER (ASSISTANT)"},
 "victim": {"SEE PLAYER (VICTIM)"},
-"weapon": "!!SEE WEAPON LIST"
+"weapon": "SEE WEAPON LIST"
 }
 ```
+
+[Weapon List](https://github.com/CatotronExists/LiveApex/wiki/Lists#weapons)
 
 ## playerDamaged
 Fires when a player is damaged
@@ -513,10 +520,12 @@ Fires when a player is damaged
 "category": "playerDamaged",
 "attacker": {"SEE PLAYER (ATTACKER)"},
 "victim": {"SEE PLAYER (VICTIM)"},
-"weapon": "!!SEE WEAPON LIST",
+"weapon": "SEE WEAPON LIST",
 "damageInflicted": 10
 }
 ```
+
+[Weapon List](https://github.com/CatotronExists/LiveApex/wiki/Lists#weapons)
 
 ## squadEliminated
 Fires when a squad is eliminated
