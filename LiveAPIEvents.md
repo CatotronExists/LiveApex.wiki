@@ -52,7 +52,7 @@ player is a dict that contains alot of data on a specific player
 | PC_STEAM | PC (Steam)
 | PS4 | PlayStation 4
 | PS5 | PlayStation 5
-| !!!MORE | !!!MORE
+| !!MORE | !!MORE
 
 ## init
 Fires upon a connection between websocket and game client !!and or when a game begins
@@ -101,7 +101,6 @@ Fires whenever the game state changes
 
 > [!IMPORTANT]
 > **Playing** state may fire immediately after **Prematch**
-
 
 ## matchSetup
 Fired sometime between WaitingForPlayers - Prematch game states
@@ -288,9 +287,11 @@ Fires when a grenade is thrown by a player
 "timestamp": "1742957000",
 "category": "grenadeThrown",
 "player": {"SEE PLAYER"},
-"linkedEntity": "!!SEE LIST"
+"linkedEntity": "SEE LIST"
 }
 ```
+
+[linkedEntity (Grenade) List](https://github.com/CatotronExists/LiveApex/wiki/Lists#grenade-types)
 
 > [!NOTE]
 > linkedEntity can include some tacticals and ultimate abilities
@@ -399,13 +400,13 @@ Fires when a match ends
 {
 "timestamp": "1742957000",
 "category": "matchStateEnd",
-"state": "!!SEE STATE LIST",
+"state": "WinnerDetermined",
 "winner": [{"LIST OF PLAYER DICTS, ONE FOR EACH PLAYER IN THAT TEAM"}]
 }
 ```
 
 ## playerRespawnTeam
-Fires when a player respawns a team member(s)
+Fires when a player respawns team member(s)
 
 **Example**
 ```json
@@ -425,7 +426,7 @@ Fires when the ring has finished closing
 {
 "timestamp": "1742957000",
 "category": "ringFinishedClosing",
-"stage": "!!",
+"stage": "0",
 "center": {
  "x": 0.0,
  "y": 0.0,
@@ -435,6 +436,9 @@ Fires when the ring has finished closing
 "shrinkDuration": 0.0
 }
 ```
+
+> [!NOTE]
+> *stage* starts at index 0 
 
 ## blackMarketAction
 Fires when a player loots from a black market
@@ -476,7 +480,7 @@ Fires when a player selects a legend upgrade
 "category": "legendUpgradeSelected",
 "player": {"SEE PLAYER"},
 "upgradeName": "!!SEE UPGRADE LIST",
-"upgradeDesc": "DESC.",
+"upgradeDesc": "!!SEE UPGRADE DESC LIST",
 "level": 2
 }
 ```
@@ -547,7 +551,7 @@ Fires when the ring starts closing
 {
 "timestamp": "1742957000",
 "category": "ringStartClosing",
-"stage": "!!",
+"stage": "0",
 "center": {
  "x": 0.0,
  "y": 0.0,
@@ -558,6 +562,9 @@ Fires when the ring starts closing
 "shrinkDuration": 0.0
 }
 ```
+
+> [!NOTE]
+> *stage* starts at index 0
 
 ## ziplineUsed
 Fires when a player uses a zipline
