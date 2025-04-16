@@ -46,7 +46,7 @@ player is a dict that contains alot of data on a specific player
 > **teamId** 0 is world, **teamId** 1 is observer, **teamId** 2 is team 1 and so on.
 
 ## init
-Fires upon a connection between websocket and game client !!and or when a game begins
+Fires upon a connection between websocket and game client
 
 **Example**
 ```json
@@ -79,17 +79,23 @@ Fired sometime between WaitingForPlayers - Prematch game states
 {
 "timestamp": "1742957000",
 "category": "matchSetup",
-"map": "!!SEE MAP LIST",
-"playlistName": "!!SEE PLAYLIST NAME LIST",
-"playlistDesc": "!!SEE PLAYLIST DESC LIST",
+"map": "SEE MAP LIST",
+"playlistName": "SEE PLAYLIST NAME LIST",
+"playlistDesc": "SEE PLAYLIST DESC LIST",
 "datacenter": {
- "name": "!!SEE DATACENTER LIST"
+ "name": "SEE DATACENTER LIST"
  },
 "aimAssistOn": true,
 "serverID": "1:123456:12345:12345678",
-"startingLoadout": {"!!SEE CURRENT STARTING LOADOUT"}
+"startingLoadout": {"SEE CURRENT STARTING LOADOUT"}
 }
 ```
+
+[Map List](https://github.com/CatotronExists/LiveApex/wiki/Lists#maps)\
+[Playlist Names](https://github.com/CatotronExists/LiveApex/wiki/Lists#playlist-names)\
+[Playlist Descriptions](https://github.com/CatotronExists/LiveApex/wiki/Lists#playlist-descriptions)\
+[Datacenter List](https://github.com/CatotronExists/LiveApex/wiki/Lists#game-states)\
+[Starting Loadout](https://github.com/CatotronExists/LiveApex/wiki/Lists#current-starting-loadout)
 
 ## gameStateChanged
 Fires whenever the game state changes
@@ -165,13 +171,12 @@ Fires when a player picks up an item
 "timestamp": "1742957000",
 "category": "inventoryPickUp",
 "player": {"SEE PLAYER"},
-"item": "!!SEE ITEM LIST",
+"item": "SEE ITEM LIST",
 "quantity": 1
 }
 ```
 
 [Item List](https://github.com/CatotronExists/LiveApex/wiki/Lists#all-items)
-
 
 ## weaponSwitched
 Fires when a player changes weapon, switching weapons on the floor or in inventory.
@@ -201,7 +206,7 @@ Fires when an item is used from a player's inventory
 "timestamp": "1742957000",
 "category": "inventoryUse",
 "player": {"SEE PLAYER"},
-"item": "!!SEE ITEM LIST",
+"item": "SEE ITEM LIST",
 "quantity": 1
 }
 ```
@@ -253,11 +258,13 @@ Fires when a player drops an item
 "timestamp": "1742957000",
 "category": "inventoryDrop",
 "player": {"SEE PLAYER"},
-"item": "!!SEE ITEM LIST",
+"item": "SEE ITEM LIST",
 "quantity": 1,
 "extraData": ["ANY EXTRA DATA, RARE FOR ANY DATA TO SHOW HERE"]
 }
 ```
+
+[Item List](https://github.com/CatotronExists/LiveApex/wiki/Lists#all-items)
 
 ## blackMarketAction
 Fires when a player loots from a black market
@@ -268,9 +275,11 @@ Fires when a player loots from a black market
 "timestamp": "1742957000",
 "category": "blackMarketAction",
 "player": {"SEE PLAYER"},
-"item": "!!SEE ITEM LIST"
+"item": "SEE ITEM LIST"
 }
 ```
+
+[Item List](https://github.com/CatotronExists/LiveApex/wiki/Lists#all-items)
 
 > [!NOTE]
 > This event doesnt say how many of each item is taken, **inventoryPickUp** will fire at the same time with the item and quantity.
@@ -284,7 +293,7 @@ Fires when a player's ultimate ability is charged
 "timestamp": "1742957000",
 "category": "playerUltimateCharged",
 "player": {"SEE PLAYER"},
-"linkedEntity": "!!SEE LIST",
+"linkedEntity": "SEE LIST",
 }
 ```
 
@@ -299,7 +308,7 @@ Fires when a player uses an ability
 "timestamp": "1742957000",
 "category": "playerAbilityUsed",
 "player": {"SEE PLAYER"},
-"linkedEntity": "!!SEE LIST"
+"linkedEntity": "SEE LIST"
 }
 ```
 
@@ -327,11 +336,13 @@ Fires when a player selects a legend upgrade
 "timestamp": "1742957000",
 "category": "legendUpgradeSelected",
 "player": {"SEE PLAYER"},
-"upgradeName": "!!SEE UPGRADE LIST",
-"upgradeDesc": "!!SEE UPGRADE DESC LIST",
+"upgradeName": "SEE UPGRADE LIST",
+"upgradeDesc": "SEE UPGRADE LIST",
 "level": 2
 }
 ```
+
+[Upgrades](https://github.com/CatotronExists/LiveApex/wiki/Lists#upgrade-list)
 
 ## playerDamaged
 Fires when a player is damaged
@@ -430,9 +441,13 @@ Fires when a player respawns team member(s)
 "timestamp": "1742957000",
 "category": "playerRespawnTeam",
 "player": {"SEE PLAYER (PLAYER WHO RESPAWNED TEAMMATE(S))"},
-"respawned": "NAME(S) OF PLAYER(S) RESPAWNED SEPERATED BY ',' (E.G. 'Player1, Player2')"
+"respawned": "NAME(S) OF PLAYER(S) RESPAWNED SEPERATED BY ',' (E.G. 'Player1, Player2')",
+"respawnedTeammates": [{"LIST OF PLAYER DICTS, ONE FOR EACH PLAYER THAT WAS RESPAWNED"}]
 }
 ```
+
+> [!WARNING]
+> **respawned** is being deprecated 
 
 ## squadEliminated
 Fires when a squad is eliminated
