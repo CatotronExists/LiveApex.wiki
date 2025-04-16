@@ -10,7 +10,7 @@ All player data follows the same structure (as shown below) these docs often ref
 player is a dict that contains alot of data on a specific player
 
 **Example**
- 
+
 ```json
 {
 "player": {
@@ -31,28 +31,19 @@ player is a dict that contains alot of data on a specific player
   "shieldHealth": 50,
   "shieldMaxHealth": 50,
   "nucleusHash": "ad431d95fd8cdaf5e56f2b661cada2fb",
-  "hardwareName": "VIEW LIST",
+  "hardwareName": "SEE LIST",
   "teamName": "Team 1",
   "squadIndex": 1,
   "character": "Pathfinder",
   "skin": "Orginal"
   }
 }
-  ```
+```
+
+[hardwareName List](https://github.com/CatotronExists/LiveApex/wiki/Lists#platforms)
 
 > [!NOTE]
 > **teamId** 0 is world, **teamId** 1 is observer, **teamId** 2 is team 1 and so on.
-
-> [!NOTE]
-> **hardwareName** can be one of the following
-
-| Raw | Common
-|---|---|
-| PC | PC (EA App)
-| PC_STEAM | PC (Steam)
-| PS4 | PlayStation 4
-| PS5 | PlayStation 5
-| !!MORE | !!MORE
 
 ## init
 Fires upon a connection between websocket and game client !!and or when a game begins
@@ -68,39 +59,17 @@ Fires upon a connection between websocket and game client !!and or when a game b
  "minorNum": 3,
  "buildstamp": 962415,
  },
-"platform": "PC_STEAM"
+"platform": "SEE LIST"
 }
 ```
+
+[Platform List](https://github.com/CatotronExists/LiveApex/wiki/Lists#platforms)
 
 > [!TIP]
 > The **"init"** LiveAPIEvent can be used to check if the websocket and game client have successfully connected
 
 > [!WARNING]
 > If the game client is ever 'kicked for inactivity' init will no longer fire and a client restart is required
-
-## gameStateChanged
-Fires whenever the game state changes
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "gameStateChanged",
-"state": "VIEW LIST"
-}
-```
-
-| Name | Description
-|---|---|
-| WaitingForPlayers | Waiting for players to connect
-| PickLoadout | Players are selecting legends
-| Prematch | Legends have been picked and the game is waiting to start
-| Playing | Game is in progress
-| Resolution | Match complete
-| Postmatch | Players are returning to lobby
-
-> [!IMPORTANT]
-> **Playing** state may fire immediately after **Prematch**
 
 ## matchSetup
 Fired sometime between WaitingForPlayers - Prematch game states
@@ -122,26 +91,35 @@ Fired sometime between WaitingForPlayers - Prematch game states
 }
 ```
 
-## playerConnected
-Fires whenever a player connects to the game, LiveAPI is spammed with these events at the start of a game
+## gameStateChanged
+Fires whenever the game state changes
 
 **Example**
 ```json
 {
 "timestamp": "1742957000",
-"category": "playerConnected",
-"player": {"SEE PLAYER"}
+"category": "gameStateChanged",
+"state": "SEE LIST"
 }
 ```
 
+[State List](https://github.com/CatotronExists/LiveApex/wiki/Lists#game-states)
+
 > [!NOTE]
-> At the start of a game all **angles** and **positions** will be identical for players, observers may have differing angles due to their camera not being locked
+> **Playing** state may fire immediately after **Prematch**
 
-> [!NOTE] 
-> **character** is set to a random legend and **skin** is set to Orginal
+## matchStateEnd
+Fires when a match ends
 
-> [!WARNING]
-> At the start of a game **currentHealth**, **maxHealth**, **shieldHealth**, **shieldMaxHealth** can be set to 0
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "matchStateEnd",
+"state": "WinnerDetermined",
+"winner": [{"LIST OF PLAYER DICTS, ONE FOR EACH PLAYER IN THAT TEAM"}]
+}
+```
 
 ## characterSelected
 Fires when a player selects a legend
@@ -178,6 +156,23 @@ Fires whenever an observer changes who they are watching
 > [!NOTE]
 > A list entry in **targetTeam** will match the player in **target**
 
+## inventoryPickUp
+Fires when a player picks up an item
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "inventoryPickUp",
+"player": {"SEE PLAYER"},
+"item": "!!SEE ITEM LIST",
+"quantity": 1
+}
+```
+
+[Item List](https://github.com/CatotronExists/LiveApex/wiki/Lists#all-items)
+
+
 ## weaponSwitched
 Fires when a player changes weapon, switching weapons on the floor or in inventory.
 
@@ -211,28 +206,7 @@ Fires when an item is used from a player's inventory
 }
 ```
 
-## playerStatChanged
-Fires when a player's stats change
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "playerStatChanged",
-"player": {"SEE PLAYER"},
-"statName": "VIEW LIST",
-"newValue": 1
-}
-```
-
-| Stats | 
-|---|
-| knockdowns |
-| kills |
-| assists |
-| revivesGiven |
-| knockdownAssists |
-| respawnsGiven |
+[Item List](https://github.com/CatotronExists/LiveApex/wiki/Lists#all-items)
 
 ## ammoUsed
 Fires after a player stops using ammo
@@ -252,32 +226,6 @@ Fires after a player stops using ammo
 
 [Ammo List](https://github.com/CatotronExists/LiveApex/wiki/Lists#ammo-types)
 
-## revenantForgedShadowDamaged
-Fires when Revenant's ult takes damage
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "revenantForgedShadowDamaged",
-"attacker": {"SEE PLAYER (PLAYER DAMAGING REVENANT"},
-"victim": {"SEE PLAYER (THE REVENANT"},
-"damageInflicted": 10
-}
-```
-
-## wraithPortal
-Fires when a player has used a Wraith Portal
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "wraithPortal",
-"player": {"SEE PLAYER"}
-}
-```
-
 ## grenadeThrown
 Fires when a grenade is thrown by a player
 
@@ -294,49 +242,7 @@ Fires when a grenade is thrown by a player
 [linkedEntity (Grenade) List](https://github.com/CatotronExists/LiveApex/wiki/Lists#grenade-types)
 
 > [!NOTE]
-> linkedEntity can include some tacticals and ultimate abilities
-
-## playerDisconnected
-Fires when a player is disconnected from the server
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "playerDisconnected",
-"player": {"SEE PLAYER"},
-"canReconnect": true,
-"isAlive": true
-}
-```
-
-## playerRevive
-Fires when a player is revived
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "playerRevive",
-"player": {"SEE PLAYER"},
-"revived": {"SEE PLAYER (RECENTLY REVIVED PLAYER)"}
-}
-```
-
-## playerAbilityUsed
-Fires when a player uses an ability
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "playerAbilityUsed",
-"player": {"SEE PLAYER"},
-"linkedEntity": "!!SEE LIST"
-}
-```
-
-!![linkedEntity (Ability) List]()
+> **linkedEntity** can include some tacticals and ultimate abilities
 
 ## inventoryDrop
 Fires when a player drops an item
@@ -353,6 +259,52 @@ Fires when a player drops an item
 }
 ```
 
+## blackMarketAction
+Fires when a player loots from a black market
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "blackMarketAction",
+"player": {"SEE PLAYER"},
+"item": "!!SEE ITEM LIST"
+}
+```
+
+> [!NOTE]
+> This event doesnt say how many of each item is taken, **inventoryPickUp** will fire at the same time with the item and quantity.
+
+## playerUltimateCharged
+Fires when a player's ultimate ability is charged
+
+***Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "playerUltimateCharged",
+"player": {"SEE PLAYER"},
+"linkedEntity": "!!SEE LIST",
+}
+```
+
+[linkedEntity (Ultimate) List](https://github.com/CatotronExists/LiveApex/wiki/Lists#abilities)
+
+## playerAbilityUsed
+Fires when a player uses an ability
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "playerAbilityUsed",
+"player": {"SEE PLAYER"},
+"linkedEntity": "!!SEE LIST"
+}
+```
+
+[linkedEntity (Ability) List](https://github.com/CatotronExists/LiveApex/wiki/Lists#abilities)
+
 ## playerUpgradeTierChanged
 Fires when a player levels up their evo shield
 
@@ -365,6 +317,54 @@ Fires when a player levels up their evo shield
 "level": 2
 }
 ```
+
+## legendUpgradeSelected
+Fires when a player selects a legend upgrade
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "legendUpgradeSelected",
+"player": {"SEE PLAYER"},
+"upgradeName": "!!SEE UPGRADE LIST",
+"upgradeDesc": "!!SEE UPGRADE DESC LIST",
+"level": 2
+}
+```
+
+## playerDamaged
+Fires when a player is damaged
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "playerDamaged",
+"attacker": {"SEE PLAYER (ATTACKER)"},
+"victim": {"SEE PLAYER (VICTIM)"},
+"weapon": "SEE WEAPON LIST",
+"damageInflicted": 10
+}
+```
+
+[Weapon List](https://github.com/CatotronExists/LiveApex/wiki/Lists#weapons)
+
+## playerStatChanged
+Fires when a player's stats change
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "playerStatChanged",
+"player": {"SEE PLAYER"},
+"statName": "SEE LIST",
+"newValue": 1
+}
+```
+
+[Stat List](https://github.com/CatotronExists/LiveApex/wiki/Lists#game-states)
 
 ## playerDowned
 Fires when a player is downed
@@ -392,112 +392,6 @@ Fires when a player is killed
 }
 ```
 
-## matchStateEnd
-Fires when a match ends
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "matchStateEnd",
-"state": "WinnerDetermined",
-"winner": [{"LIST OF PLAYER DICTS, ONE FOR EACH PLAYER IN THAT TEAM"}]
-}
-```
-
-## playerRespawnTeam
-Fires when a player respawns team member(s)
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "playerRespawnTeam",
-"player": {"SEE PLAYER (PLAYER WHO RESPAWNED TEAMMATE(S))"},
-"respawned": "NAME(S) OF PLAYER(S) RESPAWNED SEPERATED BY ',' (E.G. 'Player1, Player2')"
-}
-```
-
-## ringFinishedClosing
-Fires when the ring has finished closing
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "ringFinishedClosing",
-"stage": "0",
-"center": {
- "x": 0.0,
- "y": 0.0,
- "z": 0.0
- },
-"currentRadius": 0.0,
-"shrinkDuration": 0.0
-}
-```
-
-> [!NOTE]
-> *stage* starts at index 0 
-
-## blackMarketAction
-Fires when a player loots from a black market
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "blackMarketAction",
-"player": {"SEE PLAYER"},
-"item": "!!SEE ITEM LIST"
-}
-```
-
-> [!NOTE]
-> This event doesnt say how many of each item is taken, **inventoryPickUp** will fire at the same time with the item and quantity.
-
-## gibraltarShieldAbsorbed
-Fires when a Gibraltar's arm shield absorbs damage
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "gibraltarShieldAbsorbed",
-"attacker": {"SEE PLAYER (ATTACKER)"},
-"victim": {"SEE PLAYER (GIBRALTAR)"},
-"damageInflicted": 10
-}
-```
-
-## legendUpgradeSelected
-Fires when a player selects a legend upgrade
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "legendUpgradeSelected",
-"player": {"SEE PLAYER"},
-"upgradeName": "!!SEE UPGRADE LIST",
-"upgradeDesc": "!!SEE UPGRADE DESC LIST",
-"level": 2
-}
-```
-
-## bannerCollected
-Fires when a player collects a banner
-
-**Example**
-```json
-{
-"timestamp": "1742957000",
-"category": "bannerCollected",
-"player": {"SEE PLAYER"},
-"collected": {"SEE PLAYER (PLAYER WHOSE BANNER WAS COLLECTED)"}
-}
-```
-
 ## playerAssist
 Fires when a player assists in a kill
 
@@ -514,22 +408,31 @@ Fires when a player assists in a kill
 
 [Weapon List](https://github.com/CatotronExists/LiveApex/wiki/Lists#weapons)
 
-## playerDamaged
-Fires when a player is damaged
+## playerRevive
+Fires when a player is revived
 
 **Example**
 ```json
 {
 "timestamp": "1742957000",
-"category": "playerDamaged",
-"attacker": {"SEE PLAYER (ATTACKER)"},
-"victim": {"SEE PLAYER (VICTIM)"},
-"weapon": "SEE WEAPON LIST",
-"damageInflicted": 10
+"category": "playerRevive",
+"player": {"SEE PLAYER"},
+"revived": {"SEE PLAYER (RECENTLY REVIVED PLAYER)"}
 }
 ```
 
-[Weapon List](https://github.com/CatotronExists/LiveApex/wiki/Lists#weapons)
+## playerRespawnTeam
+Fires when a player respawns team member(s)
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "playerRespawnTeam",
+"player": {"SEE PLAYER (PLAYER WHO RESPAWNED TEAMMATE(S))"},
+"respawned": "NAME(S) OF PLAYER(S) RESPAWNED SEPERATED BY ',' (E.G. 'Player1, Player2')"
+}
+```
 
 ## squadEliminated
 Fires when a squad is eliminated
@@ -540,6 +443,54 @@ Fires when a squad is eliminated
 "timestamp": "1742957000",
 "category": "squadEliminated",
 "sqaud": [{"LIST OF PLAYER DICTS, ONE FOR EACH PLAYER IN THAT TEAM"}]
+}
+```
+
+## bannerCollected
+Fires when a player collects a banner
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "bannerCollected",
+"player": {"SEE PLAYER"},
+"collected": {"SEE PLAYER (PLAYER WHOSE BANNER WAS COLLECTED)"}
+}
+```
+
+## playerConnected
+Fires whenever a player connects to the game, LiveAPI is spammed with these events at the start of a game
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "playerConnected",
+"player": {"SEE PLAYER"}
+}
+```
+
+> [!NOTE]
+> At the start of a game all **angles** and **positions** will be identical for players, observers may have differing angles due to their camera not being locked
+
+> [!NOTE]
+> **character** is set to a random legend and **skin** is set to Orginal
+
+> [!WARNING]
+> At the start of a game **currentHealth**, **maxHealth**, **shieldHealth**, **shieldMaxHealth** can be set to 0
+
+## playerDisconnected
+Fires when a player is disconnected from the server
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "playerDisconnected",
+"player": {"SEE PLAYER"},
+"canReconnect": true,
+"isAlive": true
 }
 ```
 
@@ -566,6 +517,68 @@ Fires when the ring starts closing
 > [!NOTE]
 > *stage* starts at index 0
 
+## ringFinishedClosing
+Fires when the ring has finished closing
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "ringFinishedClosing",
+"stage": "0",
+"center": {
+ "x": 0.0,
+ "y": 0.0,
+ "z": 0.0
+ },
+"currentRadius": 0.0,
+"shrinkDuration": 0.0
+}
+```
+
+> [!NOTE]
+> **stage** starts at index 0
+
+## wraithPortal
+Fires when a player has used a Wraith Portal
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "wraithPortal",
+"player": {"SEE PLAYER"}
+}
+```
+
+## revenantForgedShadowDamaged
+Fires when Revenant's ult takes damage
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "revenantForgedShadowDamaged",
+"attacker": {"SEE PLAYER (PLAYER DAMAGING REVENANT"},
+"victim": {"SEE PLAYER (THE REVENANT"},
+"damageInflicted": 10
+}
+```
+
+## gibraltarShieldAbsorbed
+Fires when a Gibraltar's arm shield absorbs damage
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "gibraltarShieldAbsorbed",
+"attacker": {"SEE PLAYER (ATTACKER)"},
+"victim": {"SEE PLAYER (GIBRALTAR)"},
+"damageInflicted": 10
+}
+```
+
 ## ziplineUsed
 Fires when a player uses a zipline
 
@@ -582,16 +595,48 @@ Fires when a player uses a zipline
 > [!NOTE]
 > **linkedEntity** is always 'zipline'
 
-## inventoryPickUp
-Fires when a player picks up an item
+## warpGateUsed
+Fires when a player uses a warpgate
 
 **Example**
 ```json
 {
 "timestamp": "1742957000",
-"category": "inventoryPickUp",
+"category": "warpGateUsed",
 "player": {"SEE PLAYER"},
-"item": "!!SEE ITEM LIST",
-"quantity": 1
 }
 ```
+
+## arenasItemSelected
+Fires when a player selects an item in arenas
+
+**Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "arenasItemSelected",
+"player": {"SEE PLAYER"},
+"item": "",
+"quantity": 1,
+}
+```
+
+> [!WARNING]
+> This event is unused since the removal of arenas on 15/02/2023
+
+## arenasItemDeselected
+Fires when a player deselects an item in arenas
+
+***Example**
+```json
+{
+"timestamp": "1742957000",
+"category": "arenasItemDeselected",
+"player": {"SEE PLAYER"},
+"item": "",
+"quantity": 1,
+}
+```
+
+> [!WARNING]
+> This event is unused since the removal of arenas on 15/02/2023
